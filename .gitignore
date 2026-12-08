@@ -1,0 +1,12 @@
+# Secrets
+config.php
+
+# Runtime data (keep the .htaccess files)
+data/*.json
+data/*.tmp
+uploads/*
+!uploads/.htaccess
+
+# OS / editor
+.DS_Store
+.claude/

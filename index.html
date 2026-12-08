@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friends Empire Cricket</title>
+<meta name="description" content="Friends Empire cricket team: live score, squad, fixtures, points table and gallery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1f4d; --blue:#1546a0; --gold:#f2b705; --gold-2:#ffd45a;
+  --bg:#f4f6fb; --card:#ffffff; --text:#13203d; --muted:#5d6b88; --line:#dde3ef;
+  --live:#e5372b; --ok:#1f9d55;
+  --radius:14px; --shadow:0 6px 24px rgba(11,31,77,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#0a1226; --card:#121d38; --text:#e8edf8; --muted:#9aa8c6; --line:#24325a; --shadow:0 6px 24px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hind Siliguri","Poppins",system-ui,sans-serif;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+section{padding:48px 0 8px}
+h2{font-family:"Poppins","Hind Siliguri",sans-serif;font-size:1.6rem;margin:0 0 18px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:26px;border-radius:3px;background:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.muted{color:var(--muted)}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}
+.nav{display:flex;align-items:center;gap:14px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;font-weight:800;text-decoration:none;white-space:nowrap}
+.logo{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:.95rem}
+.links{display:flex;gap:16px;margin-left:auto;font-weight:500}
+.links a{text-decoration:none;opacity:.85}
+.links a:hover{opacity:1;color:var(--gold-2)}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;background:var(--gold);color:var(--navy)}
+.btn:hover{filter:brightness(1.05)}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor;opacity:.9}
+.btn.danger{background:var(--live);color:#fff}
+.btn.small{padding:5px 10px;font-size:.88rem}
+@media (max-width:760px){ .links{display:none} .nav .btn{padding:6px 10px} }
+
+/* hero */
+.hero{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:56px 0 64px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;border:28px solid rgba(242,183,5,.18)}
+.hero h1{font-family:Poppins,"Hind Siliguri",sans-serif;font-size:clamp(2rem,6vw,3.4rem);margin:0;line-height:1.1}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:1.15rem;opacity:.9;max-width:560px}
+
+/* live board */
+.board{padding:22px;position:relative}
+.board-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-weight:700;font-size:.85rem;background:var(--line);color:var(--text)}
+.pill.live{background:var(--live);color:#fff}
+.pill.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+.pill.finished{background:var(--ok);color:#fff}
+@keyframes blink{50%{opacity:.2}}
+.conn{font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.conn i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.conn.off i{background:var(--live)}
+.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;text-align:center}
+.team{padding:14px;border-radius:12px}
+.team.bat{background:rgba(242,183,5,.14);outline:2px solid var(--gold)}
+.tn{font-weight:700;font-size:1.15rem}
+.sc{font-family:Poppins,"Hind Siliguri",sans-serif;font-size:clamp(1.8rem,7vw,3rem);font-weight:800;line-height:1.1}
+.ov{color:var(--muted)}
+.vs{font-weight:800;color:var(--gold);font-size:1.2rem}
+.note{margin-top:14px;text-align:center;font-weight:600}
+.upd{text-align:center;font-size:.85rem;color:var(--muted);margin-top:6px}
+@media (max-width:520px){ .teams{grid-template-columns:1fr} .vs{padding:2px 0} }
+
+/* grids & tables */
+.players{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.player{padding:16px;display:flex;gap:12px;align-items:center}
+.jersey{width:46px;height:46px;flex:none;border-radius:12px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800;font-family:Poppins,sans-serif}
+.player b{display:block}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.85rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:center}
+.us td{font-weight:700;background:rgba(242,183,5,.12)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.photo{margin:0;overflow:hidden}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.photo figcaption{padding:8px 12px;font-size:.92rem}
+
+/* admin */
+#admin{display:none}
+body.is-admin #admin{display:block}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);padding:7px 14px;border-radius:10px;cursor:pointer;font-weight:600}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pane{display:none;padding:18px}
+.pane.on{display:block}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+label{display:grid;gap:4px;font-weight:600;font-size:.92rem}
+input,select{font:inherit;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text);min-width:0;width:100%}
+table.edit td{padding:4px;border:0}
+table.edit th{padding:4px}
+.x{border:0;background:none;color:var(--live);font-size:1.1rem;cursor:pointer}
+.row-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.adm-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:14px}
+.adm-photos div{position:relative}
+.adm-photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.adm-photos button{position:absolute;top:6px;right:6px}
+
+dialog{border:0;border-radius:var(--radius);padding:0;background:var(--card);color:var(--text);width:min(360px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(5,12,30,.6)}
+dialog form{padding:22px;display:grid;gap:14px}
+dialog h3{margin:0}
+.err{color:var(--live);font-size:.9rem;min-height:1.2em;margin:0}
+
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;transition:transform .25s;z-index:50;border-left:4px solid var(--gold)}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+footer{margin-top:56px;background:var(--navy);color:#cdd6ea;padding:26px 0;text-align:center;font-size:.92rem}
+footer b{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="logo">FE</span><span>Friends Empire</span></a>
+    <nav class="links">
+      <a href="#live" data-en="Live" data-bn="লাইভ"></a>
+      <a href="#squad" data-en="Squad" data-bn="দল"></a>
+      <a href="#fixtures" data-en="Fixtures" data-bn="ম্যাচসূচি"></a>
+      <a href="#points" data-en="Points" data-bn="পয়েন্ট"></a>
+      <a href="#gallery" data-en="Gallery" data-bn="গ্যালারি"></a>
+    </nav>
+    <button class="btn ghost small" id="langBtn" type="button"></button>
+    <button class="btn small" id="adminBtn" type="button"></button>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <h1>Friends <span>Empire</span></h1>
+    <p data-en="One team, one dream. Follow our matches live, meet the squad and see how we stand." data-bn="এক দল, এক স্বপ্ন। লাইভ ম্যাচ দেখুন, দলের খেলোয়াড়দের চিনুন, আর পয়েন্ট টেবিলে আমাদের অবস্থান জানুন।"></p>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="live">
+    <h2 data-en="Live Score" data-bn="লাইভ স্কোর"></h2>
+    <div class="card board">
+      <div class="board-top">
+        <span class="pill" id="lvStatus"></span>
+        <span class="conn" id="conn"><i></i><span id="connTxt"></span></span>
+      </div>
+      <div class="teams">
+        <div class="team" id="tA"><div class="tn" id="lvTeamA"></div><div class="sc" id="lvScoreA"></div><div class="ov" id="lvOversA"></div></div>
+        <div class="vs">VS</div>
+        <div class="team" id="tB"><div class="tn" id="lvTeamB"></div><div class="sc" id="lvScoreB"></div><div class="ov" id="lvOversB"></div></div>
+      </div>
+      <div class="note" id="lvNote"></div>
+      <div class="upd" id="lvUpd"></div>
+    </div>
+  </section>
+
+  <section id="squad">
+    <h2 data-en="Our Squad" data-bn="আমাদের দল"></h2>
+    <div class="players" id="playersList"></div>
+  </section>
+
+  <section id="fixtures">
+    <h2 data-en="Fixtures & Results" data-bn="ম্যাচসূচি ও ফলাফল"></h2>
+    <div class="card tbl-wrap" id="fixturesList"></div>
+  </section>
+
+  <section id="points">
+    <h2 data-en="Points Table" data-bn="পয়েন্ট টেবিল"></h2>
+    <div class="card tbl-wrap" id="pointsList"></div>
+  </section>
+
+  <section id="gallery">
+    <h2 data-en="Gallery" data-bn="গ্যালারি"></h2>
+    <div class="gallery" id="galleryList"></div>
+  </section>
+
+  <section id="admin">
+    <h2 data-en="Admin Panel" data-bn="অ্যাডমিন প্যানেল"></h2>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-pane="pLive" data-en="Live score" data-bn="লাইভ স্কোর"></button>
+      <button class="tab" data-pane="pPlayers" data-en="Players" data-bn="খেলোয়াড়"></button>
+      <button class="tab" data-pane="pFixtures" data-en="Fixtures" data-bn="ম্যাচসূচি"></button>
+      <button class="tab" data-pane="pPoints" data-en="Points table" data-bn="পয়েন্ট টেবিল"></button>
+      <button class="tab" data-pane="pPhotos" data-en="Photos" data-bn="ছবি"></button>
+    </div>
+
+    <div class="card pane on" id="pLive">
+      <form id="liveForm" class="form">
+        <label><span data-en="Team A" data-bn="দল ক"></span><input name="teamA" maxlength="60"></label>
+        <label><span data-en="Team A score (e.g. 145/6)" data-bn="দল ক স্কোর (যেমন 145/6)"></span><input name="scoreA" maxlength="60"></label>
+        <label><span data-en="Team A overs" data-bn="দল ক ওভার"></span><input name="oversA" maxlength="60"></label>
+        <label><span data-en="Team B" data-bn="দল খ"></span><input name="teamB" maxlength="60"></label>
+        <label><span data-en="Team B score" data-bn="দল খ স্কোর"></span><input name="scoreB" maxlength="60"></label>
+        <label><span data-en="Team B overs" data-bn="দল খ ওভার"></span><input name="oversB" maxlength="60"></label>
+        <label><span data-en="Batting now" data-bn="এখন ব্যাট করছে"></span>
+          <select name="batting"><option value="A" data-en="Team A" data-bn="দল ক"></option><option value="B" data-en="Team B" data-bn="দল খ"></option></select></label>
+        <label><span data-en="Status" data-bn="অবস্থা"></span>
+          <select name="status"><option value="upcoming" data-en="Upcoming" data-bn="আসন্ন"></option><option value="live" data-en="Live" data-bn="লাইভ"></option><option value="finished" data-en="Finished" data-bn="শেষ"></option></select></label>
+        <label style="grid-column:1/-1"><span data-en="Note (e.g. Need 23 runs from 18 balls)" data-bn="নোট (যেমন ১৮ বলে ২৩ রান দরকার)"></span><input name="note" maxlength="200"></label>
+        <div class="row-actions"><button class="btn" type="submit" data-en="Update live score" data-bn="লাইভ স্কোর আপডেট"></button></div>
+      </form>
+    </div>
+    <div class="card pane" id="pPlayers"><div id="edPlayers"></div><div class="row-actions"><button class="btn" data-save="players" data-en="Save players" data-bn="খেলোয়াড় সেভ"></button></div></div>
+    <div class="card pane" id="pFixtures"><div id="edFixtures"></div><div class="row-actions"><button class="btn" data-save="fixtures" data-en="Save fixtures" data-bn="ম্যাচসূচি সেভ"></button></div></div>
+    <div class="card pane" id="pPoints"><div id="edPoints"></div><div class="row-actions"><button class="btn" data-save="points" data-en="Save points table" data-bn="পয়েন্ট টেবিল সেভ"></button></div></div>
+    <div class="card pane" id="pPhotos">
+      <form id="photoForm" class="form">
+        <label><span data-en="Photo (JPG/PNG/WEBP, max 5 MB)" data-bn="ছবি (JPG/PNG/WEBP, সর্বোচ্চ ৫ MB)"></span><input type="file" name="photo" accept="image/*" required></label>
+        <label><span data-en="Caption" data-bn="ক্যাপশন"></span><input name="caption" maxlength="200"></label>
+        <div class="row-actions"><button class="btn" type="submit" data-en="Upload" data-bn="আপলোড"></button></div>
+      </form>
+      <div class="adm-photos" id="admPhotos"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    © <span id="year"></span> Friends Empire · <span data-en="Developed by" data-bn="ডেভেলপ করেছে"></span> <b>Logikaal Technologies</b>
+  </div>
+</footer>
+
+<dialog id="loginDlg">
+  <form id="loginForm" method="dialog">
+    <h3 data-en="Admin login" data-bn="অ্যাডমিন লগইন"></h3>
+    <label><span data-en="Password" data-bn="পাসওয়ার্ড"></span><input type="password" name="password" autocomplete="current-password" required></label>
+    <p class="err" id="loginErr"></p>
+    <div class="row-actions">
+      <button class="btn" type="submit" data-en="Log in" data-bn="লগইন"></button>
+      <button class="btn ghost" type="button" id="loginCancel" data-en="Cancel" data-bn="বাতিল"></button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+(() => {
+  const API = 'api.php';
+  const POLL_MS = 3000;
+  const $ = s => document.querySelector(s);
+
+  let lang = 'bn';
+  try { lang = localStorage.getItem('fe-lang') || 'bn'; } catch (e) {}
+  let state = { live: {}, players: [], fixtures: [], points: [], photos: [] };
+  let csrf = null;
+  let liveSig = '';
+  const editors = {};
+
+  const t = (en, bn) => lang === 'bn' ? bn : en;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
+  const num = s => lang === 'bn' ? String(s ?? '').replace(/[0-9]/g, d => BN_DIGITS[d]) : String(s ?? '');
+
+  function toast(msg) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast.tm);
+    toast.tm = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  async function api(action, { body, form } = {}) {
+    const opt = { method: (body !== undefined || form) ? 'POST' : 'GET', headers: {}, credentials: 'same-origin', cache: 'no-store' };
+    if (csrf) opt.headers['X-CSRF-Token'] = csrf;
+    if (form) opt.body = form;
+    else if (body !== undefined) { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
+    const res = await fetch(`${API}?action=${action}`, opt);
+    let data = {};
+    try { data = await res.json(); } catch (e) {}
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    return data;
+  }
+
+  /* ---------- language ---------- */
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset[lang]; });
+    $('#langBtn').textContent = lang === 'bn' ? 'English' : 'বাংলা';
+    renderAll();
+    if (csrf) buildEditors();
+  }
+
+  /* ---------- public rendering ---------- */
+  function renderLive() {
+    const L = state.live || {};
+    const status = L.status || 'upcoming';
+    const pill = $('#lvStatus');
+    pill.className = 'pill ' + status;
+    pill.textContent = { upcoming: t('Upcoming', 'আসন্ন'), live: t('LIVE', 'লাইভ'), finished: t('Finished', 'শেষ') }[status];
+    $('#lvTeamA').textContent = L.teamA || 'Friends Empire';
+    $('#lvTeamB').textContent = L.teamB || t('Opponent', 'প্রতিপক্ষ');
+    $('#lvScoreA').textContent = num(L.scoreA || '–');
+    $('#lvScoreB').textContent = num(L.scoreB || '–');
+    $('#lvOversA').textContent = L.oversA ? `${num(L.oversA)} ${t('overs', 'ওভার')}` : '';
+    $('#lvOversB').textContent = L.oversB ? `${num(L.oversB)} ${t('overs', 'ওভার')}` : '';
+    $('#tA').classList.toggle('bat', status === 'live' && L.batting !== 'B');
+    $('#tB').classList.toggle('bat', status === 'live' && L.batting === 'B');
+    $('#lvNote').textContent = L.note || (L.teamA ? '' : t('No match yet. Check back soon!', 'এখনো কোনো ম্যাচ নেই। শীঘ্রই আসছে!'));
+    $('#lvUpd').textContent = L.updated
+      ? `${t('Updated', 'আপডেট')}: ${num(new Date(L.updated * 1000).toLocaleTimeString(lang === 'bn' ? 'bn-BD' : 'en-GB'))}`
+      : '';
+  }
+
+  function renderPlayers() {
+    const el = $('#playersList');
+    if (!state.players.length) { el.innerHTML = `<div class="card empty">${t('Squad coming soon.', 'দলের তালিকা শীঘ্রই আসছে।')}</div>`; return; }
+    el.innerHTML = state.players.map(p => `
+      <div class="card player">
+        <div class="jersey">${esc(num(p.jersey || '#'))}</div>
+        <div><b>${esc(p.name)}</b><span class="muted">${esc(p.role)}</span></div>
+      </div>`).join('');
+  }
+
+  function table(rows, cols, rowClass) {
+    if (!rows.length) return `<div class="empty">${t('Nothing here yet.', 'এখনো কিছু নেই।')}</div>`;
+    return `<table><thead><tr>${cols.map(c => `<th class="${c.num ? 'num' : ''}">${esc(t(c.en, c.bn))}</th>`).join('')}</tr></thead><tbody>${
+      rows.map((r, i) => `<tr class="${rowClass ? rowClass(r) : ''}">${cols.map(c => `<td class="${c.num ? 'num' : ''}">${esc(c.k === '#' ? num(i + 1) : c.num ? num(r[c.k]) : r[c.k])}</td>`).join('')}</tr>`).join('')
+    }</tbody></table>`;
+  }
+
+  const FIELDS = {
+    players: [
+      { k: 'name', en: 'Name', bn: 'নাম' },
+      { k: 'role', en: 'Role', bn: 'ভূমিকা' },
+      { k: 'jersey', en: 'Jersey no.', bn: 'জার্সি নং' },
+    ],
+    fixtures: [
+      { k: 'date', en: 'Date', bn: 'তারিখ', type: 'date' },
+      { k: 'opponent', en: 'Opponent', bn: 'প্রতিপক্ষ' },
+      { k: 'venue', en: 'Venue', bn: 'মাঠ' },
+      { k: 'result', en: 'Result', bn: 'ফলাফল' },
+    ],
+    points: [
+      { k: 'team', en: 'Team', bn: 'দল' },
+      { k: 'played', en: 'P', bn: 'খেলা', num: true },
+      { k: 'won', en: 'W', bn: 'জয়', num: true },
+      { k: 'lost', en: 'L', bn: 'হার', num: true },
+      { k: 'points', en: 'Pts', bn: 'পয়েন্ট', num: true },
+      { k: 'nrr', en: 'NRR', bn: 'নেট রান রেট', num: true },
+    ],
+  };
+
+  function renderFixtures() {
+    const rows = state.fixtures.map(f => ({ ...f, date: f.date ? num(formatDate(f.date)) : '' }));
+    $('#fixturesList').innerHTML = table(rows, FIELDS.fixtures);
+  }
+  function formatDate(d) {
+    const dt = new Date(d + 'T00:00:00');
+    return isNaN(dt) ? d : dt.toLocaleDateString(lang === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  function renderPoints() {
+    const rows = [...state.points].sort((a, b) => (+b.points || 0) - (+a.points || 0) || (+b.nrr || 0) - (+a.nrr || 0));
+    $('#pointsList').innerHTML = table(rows, [{ k: '#', en: '#', bn: '#', num: true }, ...FIELDS.points],
+      r => /friends\s*empire/i.test(r.team) ? 'us' : '');
+  }
+  function renderGallery() {
+    const el = $('#galleryList');
+    if (!state.photos.length) { el.innerHTML = `<div class="card empty">${t('Photos coming soon.', 'ছবি শীঘ্রই আসছে।')}</div>`; return; }
+    el.innerHTML = state.photos.map(p => `
+      <figure class="card photo"><img loading="lazy" src="uploads/${encodeURIComponent(p.file)}" alt="${esc(p.caption || 'Friends Empire')}">
+      ${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('');
+    renderAdminPhotos();
+  }
+  function renderAll() { renderLive(); renderPlayers(); renderFixtures(); renderPoints(); renderGallery(); }
+
+  /* ---------- data loading & polling ---------- */
+  async function loadState() {
+    const d = await api('state');
+    Object.assign(state, { live: d.live || {}, players: d.players || [], fixtures: d.fixtures || [], points: d.points || [], photos: d.photos || [] });
+    liveSig = JSON.stringify(state.live);
+    setAdmin(d.admin ? d.csrf : null);
+    renderAll();
+  }
+
+  async function pollLive() {
+    try {
+      const d = await api('live');
+      const sig = JSON.stringify(d.live || {});
+      if (sig !== liveSig) { liveSig = sig; state.live = d.live || {}; renderLive(); }
+      setConn(true);
+    } catch (e) { setConn(false); }
+  }
+  function setConn(ok) {
+    $('#conn').classList.toggle('off', !ok);
+    $('#connTxt').textContent = ok ? t('Auto-updating every 3s', 'প্রতি ৩ সেকেন্ডে আপডেট হচ্ছে') : t('Connection lost, retrying…', 'সংযোগ বিচ্ছিন্ন, আবার চেষ্টা করছে…');
+  }
+
+  /* ---------- admin ---------- */
+  function setAdmin(token) {
+    csrf = token;
+    document.body.classList.toggle('is-admin', !!token);
+    const b = $('#adminBtn');
+    b.dataset.en = token ? 'Log out' : 'Admin';
+    b.dataset.bn = token ? 'লগআউট' : 'অ্যাডমিন';
+    b.textContent = b.dataset[lang];
+    if (token) { buildEditors(); fillLiveForm(); }
+  }
+
+  function tableEditor(el, fields, rows) {
+    el.innerHTML = `<div class="tbl-wrap"><table class="edit"><thead><tr>${fields.map(f => `<th>${esc(t(f.en, f.bn))}</th>`).join('')}<th></th></tr></thead><tbody></tbody></table></div>
+      <button class="btn ghost small add" type="button">+ ${t('Add row', 'নতুন সারি')}</button>`;
+    const tb = el.querySelector('tbody');
+    const addRow = (r = {}) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = fields.map(f => `<td><input data-k="${f.k}" type="${f.type || 'text'}" ${f.num ? 'inputmode="decimal"' : ''} maxlength="120" value="${esc(r[f.k])}"></td>`).join('')
+        + `<td><button class="x" type="button" aria-label="remove">✕</button></td>`;
+      tr.querySelector('.x').onclick = () => tr.remove();
+      tb.appendChild(tr);
+    };
+    rows.forEach(addRow);
+    if (!rows.length) addRow();
+    el.querySelector('.add').onclick = () => addRow();
+    return () => [...tb.rows]
+      .map(tr => Object.fromEntries([...tr.querySelectorAll('input')].map(i => [i.dataset.k, i.value.trim()])))
+      .filter(r => Object.values(r).some(v => v !== ''));
+  }
+
+  function buildEditors() {
+    editors.players = tableEditor($('#edPlayers'), FIELDS.players, state.players);
+    editors.fixtures = tableEditor($('#edFixtures'), FIELDS.fixtures, state.fixtures);
+    editors.points = tableEditor($('#edPoints'), FIELDS.points, state.points);
+    renderAdminPhotos();
+  }
+
+  function fillLiveForm() {
+    const f = $('#liveForm');
+    const L = state.live || {};
+    ['teamA', 'teamB', 'scoreA', 'oversA', 'scoreB', 'oversB', 'note'].forEach(k => { f.elements[k].value = L[k] || ''; });
+    if (!L.teamA) f.elements.teamA.value = 'Friends Empire';
+    f.elements.batting.value = L.batting || 'A';
+    f.elements.status.value = L.status || 'upcoming';
+  }
+
+  function renderAdminPhotos() {
+    if (!csrf) return;
+    $('#admPhotos').innerHTML = state.photos.map(p => `
+      <div><img src="uploads/${encodeURIComponent(p.file)}" alt=""><button class="btn danger small" type="button" data-del="${esc(p.file)}">✕</button></div>`).join('');
+  }
+
+  $('#adminBtn').onclick = async () => {
+    if (!csrf) { $('#loginErr').textContent = ''; $('#loginDlg').showModal(); $('#loginForm').password.focus(); return; }
+    try { await api('logout', { body: {} }); } catch (e) {}
+    setAdmin(null);
+    toast(t('Logged out', 'লগআউট হয়েছে'));
+  };
+  $('#loginCancel').onclick = () => $('#loginDlg').close();
+  $('#loginForm').onsubmit = async e => {
+    e.preventDefault();
+    const pw = e.target.password.value;
+    try {
+      const d = await api('login', { body: { password: pw } });
+      e.target.reset();
+      $('#loginDlg').close();
+      setAdmin(d.csrf);
+      toast(t('Welcome, admin!', 'স্বাগতম, অ্যাডমিন!'));
+      $('#admin').scrollIntoView();
+    } catch (err) { $('#loginErr').textContent = err.message === 'Wrong password' ? t('Wrong password', 'ভুল পাসওয়ার্ড') : err.message; }
+  };
+
+  $('#tabs').onclick = e => {
+    const b = e.target.closest('.tab'); if (!b) return;
+    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === b.dataset.pane));
+  };
+
+  $('#liveForm').onsubmit = async e => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(e.target));
+    try {
+      const d = await api('save_live', { body });
+      state.live = d.live; liveSig = JSON.stringify(d.live); renderLive();
+      toast(t('Live score updated', 'লাইভ স্কোর আপডেট হয়েছে'));
+    } catch (err) { toast(err.message); }
+  };
+
+  document.querySelectorAll('[data-save]').forEach(btn => {
+    btn.onclick = async () => {
+      const name = btn.dataset.save;
+      try {
+        const d = await api('save_' + name, { body: { rows: editors[name]() } });
+        state[name] = d.rows; renderAll();
+        toast(t('Saved', 'সেভ হয়েছে'));
+      } catch (err) { toast(err.message); }
+    };
+  });
+
+  $('#photoForm').onsubmit = async e => {
+    e.preventDefault();
+    try {
+      const d = await api('upload_photo', { form: new FormData(e.target) });
+      e.target.reset(); state.photos = d.photos; renderGallery();
+      toast(t('Photo uploaded', 'ছবি আপলোড হয়েছে'));
+    } catch (err) { toast(err.message); }
+  };
+  $('#admPhotos').onclick = async e => {
+    const b = e.target.closest('[data-del]'); if (!b) return;
+    if (!confirm(t('Delete this photo?', 'ছবিটি মুছে ফেলবেন?'))) return;
+    try { const d = await api('delete_photo', { body: { file: b.dataset.del } }); state.photos = d.photos; renderGallery(); }
+    catch (err) { toast(err.message); }
+  };
+
+  $('#langBtn').onclick = () => {
+    lang = lang === 'bn' ? 'en' : 'bn';
+    try { localStorage.setItem('fe-lang', lang); } catch (e) {}
+    applyLang();
+  };
+
+  /* ---------- start ---------- */
+  $('#year').textContent = new Date().getFullYear();
+  applyLang();
+  setConn(true);
+  loadState().catch(err => { setConn(false); toast(err.message); });
+  setInterval(pollLive, POLL_MS);
+})();
+</script>
+</body>
+</html>
